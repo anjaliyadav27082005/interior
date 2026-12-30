@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ site.company_name }} - Complete Home Construction & Interiors in Varanasi</title>
+<style>
+:root{
+  --ink:#20302a;
+  --forest:#253c32;
+  --forest-deep:#192b24;
+  --clay:#b85d3f;
+  --clay-dark:#98452f;
+  --sand:#f5f1e9;
+  --paper:#fffefa;
+  --muted:#6f766f;
+  --line:#e7e1d7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3,.brand-name{font-family:Georgia,"Times New Roman",serif;font-weight:500}
+a{transition:background-color .2s ease,color .2s ease,transform .2s ease}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:28px;padding:19px 7%;background:var(--paper)}
+.brand{display:flex;flex-direction:column;line-height:1.15;color:var(--ink);text-decoration:none}
+.brand-name{font-size:25px;letter-spacing:.01em}
+.brand-tagline{margin-top:5px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.19em}
+.contact-links{display:flex;align-items:center;gap:28px}
+.contact-links a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.contact-link-copy{display:flex;flex-direction:column;line-height:1.25}
+.contact-icon{display:grid;width:38px;height:38px;place-items:center;flex:0 0 38px;border:1px solid var(--line);border-radius:50%;color:var(--clay-dark);background:var(--paper)}
+.contact-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.contact-link-copy>span:first-child{color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.menu-toggle{display:none;width:42px;height:42px;align-items:center;justify-content:center;flex-direction:column;gap:5px;border:1px solid var(--line);border-radius:3px;background:transparent;color:var(--ink);cursor:pointer}
+.menu-toggle span:not(.sr-only){width:18px;height:2px;background:currentColor;transition:transform .2s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.btn-red,.btn-orange{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 23px;border-radius:3px;background:var(--clay);color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.09em}
+.btn-red:hover,.btn-orange:hover{background:var(--clay-dark);transform:translateY(-2px)}
+
+nav{display:flex;justify-content:center;align-items:center;gap:clamp(16px,4vw,54px);padding:0 5%;background:var(--forest)}
+nav a{position:relative;padding:15px 2px;color:#f7f4ed;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.06em}
+nav a:after{position:absolute;right:0;bottom:8px;left:0;height:1px;background:#d4a17c;content:"";transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+nav a:hover{color:#e4b08c}
+nav a:hover:after{transform:scaleX(1)}
+
+.hero{position:relative;display:flex;align-items:center;min-height:550px;padding:78px 9%;overflow:hidden;background:var(--forest-deep);color:#fff;isolation:isolate}
+.hero:before{position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(20,34,28,.88) 0%,rgba(24,38,32,.68) 48%,rgba(24,38,32,.3) 100%);content:"";pointer-events:none}
+.hero-slides{position:absolute;z-index:0;inset:0}
+.hero-slide{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .9s ease}
+.hero-slide.is-active{opacity:1}
+.hero-slide img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+.hero-content{position:relative;z-index:2;width:min(100%,720px);animation:hero-enter .8s ease both}
+.hero-eyebrow{margin-bottom:18px;color:#e6b594;font-size:11px;font-weight:800;letter-spacing:.2em}
+.hero h1{max-width:700px;font-size:clamp(42px,6vw,72px);line-height:1.06;letter-spacing:-.035em}
+.hero h1 span{color:#e6b594}
+.hero p{max-width:560px;margin:22px 0 30px;color:rgba(255,255,255,.86);font-size:17px;line-height:1.75}
+.hero-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}
+.hero-link{color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.hero-link:hover{color:#e6b594}
+.hero-slider-controls{position:absolute;z-index:2;right:9%;bottom:28px;display:flex;align-items:center;gap:12px}
+.hero-slider-controls button{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(25,43,36,.35);color:#fff;font-size:18px;cursor:pointer;transition:background-color .2s ease}
+.hero-slider-controls button:hover,.hero-slider-controls button:focus-visible{background:var(--clay)}
+.slide-counter{min-width:48px;color:rgba(255,255,255,.8);font-size:11px;font-weight:700;letter-spacing:.12em;text-align:center}
+.slide-counter [data-slide-current]{color:#fff}
+
+.section{padding:78px 7%;text-align:center}
+.section h2{margin-bottom:10px;color:var(--ink);font-size:clamp(29px,3vw,38px);line-height:1.2}
+.section>p{max-width:650px;margin:0 auto 34px;color:var(--muted);font-size:15px}
+#services{background:var(--sand)}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;max-width:1180px;margin:0 auto}
+.service-card{position:relative;display:flex;min-height:300px;flex-direction:column;align-items:flex-start;padding:27px 25px 24px;overflow:hidden;border:1px solid rgba(37,60,50,.09);border-radius:5px;background:var(--paper);box-shadow:0 12px 35px rgba(32,48,42,.06);text-align:left;transition:transform .2s ease,box-shadow .2s ease}
+.service-card:before{position:absolute;top:0;right:0;left:0;height:3px;background:var(--clay);content:"";transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.service-card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(32,48,42,.12)}
+.service-card:hover:before{transform:scaleX(1)}
+.service-card-top{display:flex;width:100%;align-items:center;justify-content:space-between;margin-bottom:23px}
+.service-icon{display:grid;width:54px;height:54px;place-items:center;border-radius:50%;background:#f1e8dc;color:var(--clay-dark)}
+.service-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+.service-number{color:#a9aaa2;font-size:11px;font-weight:800;letter-spacing:.12em}
+.service-card h3{margin-bottom:10px;color:var(--forest);font-size:21px;line-height:1.3}
+.service-card p{margin-bottom:18px;color:var(--muted);font-size:14px;line-height:1.75}
+.service-highlight{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:14px;border-top:1px solid var(--line);color:var(--clay-dark);font-size:12px;font-weight:700}
+.service-highlight:before{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:var(--clay);content:""}
+#gallery{background:var(--paper)!important}
+.gallery-heading{display:flex;max-width:1180px;align-items:flex-end;justify-content:space-between;gap:30px;margin:0 auto 34px;text-align:left}
+.gallery-heading h2{margin-bottom:0}
+.gallery-heading>p{max-width:430px;margin:0;color:var(--muted);font-size:14px;line-height:1.75}
+.gallery-eyebrow{display:block;margin-bottom:9px;color:var(--clay-dark);font-size:10px;font-weight:800;letter-spacing:.19em}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:190px;gap:16px;max-width:1180px;margin:0 auto}
+.gallery-item{position:relative;min-width:0;overflow:hidden;border-radius:4px;background:#d9d4c9;box-shadow:0 12px 35px rgba(32,48,42,.08);isolation:isolate}
+.gallery-item:first-child{grid-column:span 2;grid-row:span 2}
+.gallery-item img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.gallery-item:hover img{transform:scale(1.045)}
+.gallery-item img:focus-visible{outline:3px solid #e6b594;outline-offset:-3px}
+.gallery-item:after{position:absolute;z-index:0;inset:20% 0 0;background:linear-gradient(180deg,transparent 0%,rgba(15,25,21,.82) 100%);content:"";pointer-events:none}
+.gallery-copy{position:absolute;z-index:1;right:0;bottom:0;left:0;padding:18px 20px;color:#fff;text-align:left;pointer-events:none}
+.gallery-category{display:inline-block;margin-bottom:7px;padding:4px 8px;border:1px solid rgba(255,255,255,.5);border-radius:2px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.gallery-copy h3{margin:0;color:#fff;font-size:clamp(16px,1.7vw,22px);line-height:1.2}
+.gallery-copy p{display:-webkit-box;overflow:hidden;margin:6px 0 0;color:rgba(255,255,255,.82);font-size:12px;line-height:1.5;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+.gallery-empty{grid-column:1/-1;padding:35px;border:1px dashed var(--line);color:var(--muted)}
+.lightbox{position:fixed;inset:0;width:100vw;max-width:none;height:100vh;max-height:none;padding:0;border:0;background:rgba(12,18,15,.96);color:#fff}
+.lightbox[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.lightbox::backdrop{background:rgba(12,18,15,.96)}
+.lightbox-toolbar{display:flex;align-items:center;justify-content:space-between;padding:18px 22px}
+.lightbox-caption{color:rgba(255,255,255,.86);font-size:14px;font-weight:700}
+.lightbox-close,.lightbox-arrow{display:grid;width:44px;height:44px;place-items:center;border:1px solid rgba(255,255,255,.48);border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:23px;cursor:pointer}
+.lightbox-close:hover,.lightbox-arrow:hover{background:var(--clay)}
+.lightbox-content{display:flex;min-height:0;align-items:center;justify-content:center;gap:20px;padding:0 22px}
+.lightbox-image{max-width:min(82vw,1400px);max-height:calc(100vh - 150px);object-fit:contain}
+.lightbox-count{padding:14px;color:rgba(255,255,255,.72);font-size:12px;text-align:center}
+#about{background:var(--sand)}
+#about b{color:var(--clay-dark)}
+.about-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:70px;max-width:1180px;margin:0 auto;text-align:left;align-items:center}
+.about-label{display:block;margin-bottom:12px;color:var(--clay-dark);font-size:10px;font-weight:800;letter-spacing:.19em}
+.about-wrap h2{margin-bottom:20px}
+.about-lead{color:var(--muted);font-size:16px!important;line-height:1.85!important}
+.about-details{display:grid;gap:14px}
+.about-detail{display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center;padding:18px 20px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}
+.about-detail-number{display:grid;width:48px;height:48px;place-items:center;border-radius:50%;background:#efe5d7;color:var(--clay-dark);font-family:Georgia,"Times New Roman",serif;font-size:19px}
+.about-detail h3{margin-bottom:3px;color:var(--forest);font-family:"Segoe UI",Arial,sans-serif;font-size:14px}
+.about-detail p{color:var(--muted);font-size:13px;line-height:1.6}
+.about-highlights{margin-top:22px;color:var(--clay-dark);font-size:12px;font-weight:800;letter-spacing:.04em}
+#quote{background:#eee9df!important}
+.quote{max-width:620px;margin:0 auto;padding:32px;border:1px solid var(--line);border-radius:5px;background:var(--paper);box-shadow:0 15px 45px rgba(32,48,42,.08);text-align:left}
+.quote input,.quote select,.quote textarea{width:100%;margin:8px 0;padding:13px 14px;border:1px solid #d7d2c9;border-radius:3px;background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.quote input:focus,.quote select:focus,.quote textarea:focus{border-color:var(--forest);outline:2px solid rgba(37,60,50,.12)}
+.quote .field-error{display:block;min-height:16px;margin:-4px 0 8px;color:#b42318;font-size:13px}
+.quote [aria-invalid="true"]{border-color:#b42318}
+.quote [aria-invalid="false"]{border-color:#d7d2c9}
+.quote button{width:100%;padding:15px;border:0;border-radius:3px;background:var(--forest);color:#fff;font-size:14px;font-weight:800;letter-spacing:.07em;cursor:pointer;transition:background-color .2s ease}
+.quote button:hover{background:var(--forest-deep)}
+.quote button:disabled{opacity:.65;cursor:wait}
+.form-status{margin:12px 0 0!important;font-size:14px}
+.form-status.error{color:#b42318}
+footer{padding:30px 10%;background:var(--forest-deep);color:#f7f4ed;text-align:center;line-height:1.9}
+footer a{color:#e6b594;text-decoration:none}
+footer a:hover{color:#fff}
+
+.js-enabled .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.js-enabled .reveal.is-visible{opacity:1;transform:translateY(0)}
+@keyframes hero-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes menu-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:900px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px 10px;padding:16px 6%}
+  .brand{grid-column:1;grid-row:1}
+  .brand-name{font-size:22px}
+  .brand-tagline{font-size:9px}
+  .contact-links{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:12px}
+  .contact-links a{font-size:12px}
+  .topbar>.btn-red{grid-column:2;grid-row:1;min-height:42px;padding:0 14px;font-size:10px}
+  .menu-toggle{grid-column:3;grid-row:1}
+  .js-enabled .menu-toggle{display:flex}
+  nav{justify-content:flex-start;gap:24px;overflow-x:auto;padding:0 6%;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none;padding:13px 0;font-size:12px}
+  nav a:after{bottom:6px}
+  .js-enabled nav{display:none;align-items:stretch;flex-direction:column;gap:0;overflow:visible;padding:5px 6% 12px}
+  .js-enabled nav.is-open{display:flex;animation:menu-open .2s ease both}
+  .js-enabled nav a{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .js-enabled nav a:last-child{border-bottom:0}
+  .hero{min-height:490px;padding:70px 7% 90px}
+  .hero p{font-size:15px}
+  .hero-slider-controls{right:7%;bottom:20px}
+  .section{padding:60px 6%}
+  .gallery-heading{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:25px}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:165px;gap:12px}
+  .gallery-item:first-child{grid-row:span 2}
+  .gallery-copy{padding:13px}
+  .gallery-copy h3{font-size:17px}
+  .gallery-copy p{font-size:11px}
+  .lightbox-toolbar{padding:12px}
+  .lightbox-content{gap:8px;padding:0 8px}
+  .lightbox-image{max-width:calc(100vw - 112px);max-height:calc(100vh - 130px)}
+  .lightbox-arrow,.lightbox-close{width:40px;height:40px}
+  .about-wrap{grid-template-columns:1fr;gap:36px}
+  .quote{padding:24px}
+}
+@media(max-width:420px){
+  .brand-name{font-size:20px}
+  .contact-links{align-items:flex-start;flex-direction:column;gap:8px}
+  .hero{min-height:450px;padding:58px 7%}
+  .hero h1{font-size:clamp(39px,11vw,48px)}
+  .hero-actions{align-items:flex-start;flex-direction:column;gap:17px}
+  .gallery-grid{grid-template-columns:1fr;grid-auto-rows:280px}
+  .gallery-item:first-child{grid-column:span 1;grid-row:span 1}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .js-enabled .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP -->
+<div class="topbar">
+  <a class="brand" href="#" aria-label="{{ site.company_name }} home">
+    <span class="brand-name">{{ site.company_name }}</span>
+    <span class="brand-tagline">DESIGN · BUILD · FINISH</span>
+  </a>
+  <div class="contact-links">
+    <a href="tel:+91{{ site.phone_number }}">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M8.2 3.5 10 8l-2 1.7a14 14 0 0 0 6.3 6.3l1.7-2 4.5 1.8v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 3.2 6.7a2 2 0 0 1 2-2.2h3z"></path>
+        </svg>
+      </span>
+      <span class="contact-link-copy"><span>Call us</span>+91 {{ site.phone_number }}</span>
+    </a>
+    <a href="mailto:{{ site.email }}">
+      <span class="contact-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+          <path d="m4 7 8 6 8-6"></path>
+        </svg>
+      </span>
+      <span class="contact-link-copy"><span>Email</span>{{ site.email }}</span>
+    </a>
+  </div>
+  <a href="#quote" class="btn-red">GET A QUOTE</a>
+  <button class="menu-toggle" type="button" aria-label="Open navigation" aria-controls="main-nav" aria-expanded="false">
+    <span></span><span></span><span></span>
+    <span class="sr-only">Toggle navigation</span>
+  </button>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav" aria-label="Main navigation">
+  <a href="#">Home</a>
+  <a href="#services">Services</a>
+  <a href="#gallery">Gallery</a>
+  <a href="#about">About Us</a>
+  <a href="#quote">Contact Us</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-slides" aria-hidden="true">
+    {% for item in gallery_items %}
+    <div class="hero-slide{% if forloop.first %} is-active{% endif %}" data-hero-slide aria-hidden="{% if forloop.first %}false{% else %}true{% endif %}">
+      <img src="{{ item.image_url }}" alt="" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}" fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}" decoding="async">
+    </div>
+    {% endfor %}
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">VARANASI · HOME CONSTRUCTION & INTERIORS</div>
+    <h1>Your home, thoughtfully<br><span>built for living.</span></h1>
+    <p>{{ site.hero_description }}</p>
+    <div class="hero-actions">
+      <a href="#quote" class="btn-orange">BOOK A FREE SITE VISIT</a>
+      <a href="#gallery" class="hero-link">Explore our work &darr;</a>
+    </div>
+  </div>
+  {% if gallery_items|length > 1 %}
+  <div class="hero-slider-controls" role="group" aria-label="Project image slider controls">
+    <button type="button" data-slide-previous aria-label="Previous project image">&larr;</button>
+    <span class="slide-counter" aria-hidden="true"><span data-slide-current>01</span> / {{ gallery_items|length|stringformat:"02d" }}</span>
+    <button type="button" data-slide-next aria-label="Next project image">&rarr;</button>
+  </div>
+  {% endif %}
+</div>
+
+<!-- SERVICES -->
+<div class="section" id="services">
+  <h2>Our Services</h2>
+  <p>Plan, build and finish your home with one experienced team.</p>
+  <div class="service-grid">
+    {% for service in featured_services %}
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="service-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            {% if "Construction" in service.name or "Civil" in service.name %}
+            <path d="M7 21 24 8l17 13v19H7z"></path>
+            <path d="M19 40V27h10v13M7 23h34M15 17h.01M24 17h.01M33 17h.01"></path>
+            {% elif "Design" in service.name or "Planning" in service.name %}
+            <path d="m11 34 3-9L32 7l9 9-18 18-9 3z"></path>
+            <path d="m28 11 9 9M10 41h28M15 30l5 5"></path>
+            {% elif "Interior" in service.name %}
+            <path d="M12 22v18M36 22v18M12 29h24M16 22v-5a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v5"></path>
+            <path d="M9 22h30v7H9zM16 40v3M32 40v3"></path>
+            {% else %}
+            <path d="M8 21 24 9l16 12v19H8z"></path>
+            <path d="M18 40V27h12v13M16 18h.01M24 18h.01M32 18h.01"></path>
+            {% endif %}
+          </svg>
+        </span>
+        <span class="service-number">0{{ forloop.counter }}</span>
+      </div>
+      <h3>{{ service.name }}</h3>
+      <p>{{ service.description }}</p>
+      {% if service.highlight %}<div class="service-highlight">{{ service.highlight }}</div>{% endif %}
+    </article>
+    {% empty %}
+    <p>Our services are being updated. Please contact us to discuss your project.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="section" id="gallery" style="background:#fff">
+  <div class="gallery-heading">
+    <div>
+      <span class="gallery-eyebrow">SELECTED PROJECTS</span>
+      <h2>Spaces made for living</h2>
+    </div>
+    <p>Explore a selection of interior and construction work, with thoughtful details from the first plan to the final finish.</p>
+  </div>
+  <div class="gallery-grid">
+    {% for item in gallery_items %}
+    <article class="gallery-item">
+      <img src="{{ item.image_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" tabindex="0" role="button" aria-haspopup="dialog" aria-label="View {{ item.title }} full screen" data-lightbox-image>
+      <div class="gallery-copy">
+        <span class="gallery-category">{{ item.get_category_display|default:"Project" }}</span>
+        <h3>{{ item.title }}</h3>
+        {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+      </div>
+    </article>
+    {% empty %}
+    <p class="gallery-empty">Project photos will be added soon.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<dialog class="lightbox" aria-label="Project image viewer">
+  <div class="lightbox-toolbar">
+    <span class="lightbox-caption" data-lightbox-caption></span>
+    <button class="lightbox-close" type="button" data-lightbox-close aria-label="Close full-screen image viewer">&times;</button>
+  </div>
+  <div class="lightbox-content">
+    <button class="lightbox-arrow" type="button" data-lightbox-previous aria-label="Previous project image">&larr;</button>
+    <img class="lightbox-image" data-lightbox-preview alt="">
+    <button class="lightbox-arrow" type="button" data-lightbox-next aria-label="Next project image">&rarr;</button>
+  </div>
+  <div class="lightbox-count" data-lightbox-count aria-live="polite"></div>
+</dialog>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+  <div class="about-wrap">
+    <div>
+      <span class="about-label">INTRODUCTION</span>
+      <h2>Built around the way you live</h2>
+      <p class="about-lead">{{ site.about_text }}</p>
+      <div class="about-highlights">{{ site.about_highlights }}</div>
+    </div>
+    <div class="about-details" aria-label="How Jitesh Interiors works">
+      <article class="about-detail">
+        <span class="about-detail-number">01</span>
+        <div>
+          <h3>Listen and plan</h3>
+          <p>We understand your space, priorities and budget before work begins.</p>
+        </div>
+      </article>
+      <article class="about-detail">
+        <span class="about-detail-number">02</span>
+        <div>
+          <h3>Design and build</h3>
+          <p>Our team coordinates construction, interiors and finishing under one plan.</p>
+        </div>
+      </article>
+      <article class="about-detail">
+        <span class="about-detail-number">03</span>
+        <div>
+          <h3>Finish with care</h3>
+          <p>Every detail is reviewed so the finished home feels practical and personal.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</div>
+
+<!-- QUOTE FORM -->
+<div class="section" id="quote" style="background:#f0f0f0">
+  <h2>Get Free Quote</h2>
+  <p>Tell us what you are planning—from a new home to an interior update. Your request will open in WhatsApp.</p>
+  <div class="quote">
+    <form id="quote-form" novalidate>
+      {% csrf_token %}
+      <input type="text" id="name" name="name" placeholder="Your Name" aria-label="Your Name" aria-describedby="name-error" autocomplete="name" maxlength="80" required>
+      <span class="field-error" id="name-error"></span>
+      <input type="email" id="email" name="email" placeholder="Email Address" aria-label="Email Address" aria-describedby="email-error" autocomplete="email" maxlength="254" required>
+      <span class="field-error" id="email-error"></span>
+      <input type="tel" id="phone" name="phone" placeholder="Phone Number (10 digit)" aria-label="Phone Number (10 digit)" aria-describedby="phone-error" autocomplete="tel" inputmode="numeric" maxlength="10" required>
+      <span class="field-error" id="phone-error"></span>
+      <select id="service" name="service" aria-label="Service" aria-describedby="service-error" required>
+        <option value="" selected disabled>Select a service</option>
+        {% for service in services %}
+        <option value="{{ service.name }}">{{ service.name }}</option>
+        {% endfor %}
+      </select>
+      <span class="field-error" id="service-error"></span>
+      <select id="budget" name="budget" aria-label="Budget" aria-describedby="budget-error" required>
+        <option value="" selected disabled>Select your budget</option>
+        <option>Budget: Below ₹2 Lakh</option>
+        <option>Budget: ₹2 - 5 Lakh</option>
+        <option>Budget: ₹5 - 10 Lakh</option>
+        <option>Budget: ₹10 - 25 Lakh</option>
+        <option>Budget: ₹25 - 50 Lakh</option>
+        <option>Budget: ₹50 Lakh - 1 Crore</option>
+        <option>Budget: More than ₹1 Crore</option>
+      </select>
+      <span class="field-error" id="budget-error"></span>
+      <textarea id="msg" name="message" rows="3" placeholder="Your City / Message - Ex: 2BHK in Varanasi" aria-label="Your City or Message" aria-describedby="msg-error" maxlength="500"></textarea>
+      <span class="field-error" id="msg-error"></span>
+      <button type="submit">SEND ON WHATSAPP 📲</button>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <b>{{ site.company_name }} - Complete Home Construction & Interiors in Varanasi</b><br>
+  📞 <a href="tel:+91{{ site.phone_number }}">{{ site.phone_number }}</a> | ✉️ <a href="mailto:{{ site.email }}">{{ site.email }}</a><br>
+  <a href="https://wa.me/{{ site.whatsapp_number }}">Chat on WhatsApp</a> | © 2026 {{ site.company_name }}. All Rights Reserved.
+</footer>
+
+<script>
+var quoteForm = document.getElementById("quote-form");
+var nameInput = document.getElementById("name");
+var emailInput = document.getElementById("email");
+var phoneInput = document.getElementById("phone");
+var serviceInput = document.getElementById("service");
+var budgetInput = document.getElementById("budget");
+var messageInput = document.getElementById("msg");
+var statusMessage = document.getElementById("form-status");
+
+function showFieldError(input, message) {
+  input.setAttribute("aria-invalid", message ? "true" : "false");
+  document.getElementById(input.id + "-error").textContent = message;
+}
+
+function getFieldError(input) {
+  var value = input.value.trim();
+
+  if (input === nameInput) {
+    var letters = value.match(/\p{L}/gu) || [];
+    return letters.length < 2 || !/^[\p{L}\p{M}][\p{L}\p{M} .'-]*$/u.test(value)
+      ? "Enter a valid name using at least 2 letters."
+      : "";
+  }
+
+  if (input === emailInput) {
+    return value.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
+      ? "Please enter a valid email address."
+      : "";
+  }
+
+  if (input === phoneInput) {
+    return /^[0-9]{10}$/.test(value) ? "" : "Please enter a valid 10-digit phone number.";
+  }
+
+  if (input === serviceInput || input === budgetInput) {
+    return value ? "" : "Please select an option.";
+  }
+
+  if (input === messageInput) {
+    return value.length > 500 ? "Please keep your message under 500 characters." : "";
+  }
+
+  return "";
+}
+
+var validatedInputs = [nameInput, emailInput, phoneInput, serviceInput, budgetInput, messageInput];
+
+quoteForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  var firstInvalidInput = null;
+  validatedInputs.forEach(function(input) {
+    var error = getFieldError(input);
+    showFieldError(input, error);
+    if (error && !firstInvalidInput) {
+      firstInvalidInput = input;
+    }
+  });
+
+  if (firstInvalidInput) {
+    firstInvalidInput.focus();
+    return;
+  }
+
+  statusMessage.textContent = "Saving your request...";
+  statusMessage.classList.remove("error");
+  quoteForm.querySelector("button[type=submit]").disabled = true;
+  var whatsappWindow = window.open("about:blank", "_blank");
+  if (whatsappWindow) {
+    whatsappWindow.opener = null;
+  }
+  var payload = {
+    name: nameInput.value.trim(),
+    email: emailInput.value.trim(),
+    phone: phoneInput.value.trim(),
+    service: serviceInput.value,
+    budget: budgetInput.value,
+    message: messageInput.value.trim()
+  };
+
+  try {
+    var response = await fetch("/api/quotes/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-CSRFToken": quoteForm.querySelector("[name=csrfmiddlewaretoken]").value
+      },
+      body: JSON.stringify(payload)
+    });
+    var result = await response.json();
+    if (!response.ok) {
+      throw new Error(result.error || "We couldn't save your request. Please try again.");
+    }
+
+    var text = "Hi {{ site.company_name }}!\n\nName: " + nameInput.value.trim() +
+      "\nEmail: " + emailInput.value.trim() + "\nPhone: " + phoneInput.value.trim() +
+      "\nService: " + serviceInput.value + "\n" + budgetInput.value +
+      "\nMessage: " + messageInput.value.trim();
+    if (whatsappWindow) {
+      whatsappWindow.location = "https://wa.me/{{ site.whatsapp_number }}?text=" + encodeURIComponent(text);
+    } else {
+      window.location.href = "https://wa.me/{{ site.whatsapp_number }}?text=" + encodeURIComponent(text);
+    }
+  } catch (error) {
+    if (whatsappWindow) {
+      whatsappWindow.close();
+    }
+    statusMessage.textContent = error.message || "We couldn't save your request. Please try again.";
+    statusMessage.classList.add("error");
+    quoteForm.querySelector("button[type=submit]").disabled = false;
+  }
+});
+
+[nameInput, emailInput, phoneInput, serviceInput, budgetInput, messageInput].forEach(function(input) {
+  var eventName = input.tagName === "SELECT" ? "change" : "input";
+  input.addEventListener(eventName, function() {
+    if (input.getAttribute("aria-invalid") === "true") {
+      showFieldError(input, getFieldError(input));
+    }
+  });
+});
+
+var menuToggle = document.querySelector(".menu-toggle");
+var mainNav = document.getElementById("main-nav");
+document.documentElement.classList.add("js-enabled");
+
+function setMenuOpen(isOpen) {
+  menuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  mainNav.classList.toggle("is-open", isOpen);
+}
+
+menuToggle.addEventListener("click", function() {
+  setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
+});
+
+mainNav.querySelectorAll("a").forEach(function(link) {
+  link.addEventListener("click", function() {
+    setMenuOpen(false);
+  });
+});
+
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+var heroSlides = Array.from(document.querySelectorAll("[data-hero-slide]"));
+var previousSlideButton = document.querySelector("[data-slide-previous]");
+var nextSlideButton = document.querySelector("[data-slide-next]");
+var currentSlideLabel = document.querySelector("[data-slide-current]");
+var currentSlide = 0;
+var slideTimer = null;
+var hero = document.querySelector(".hero");
+var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function stopSlider() {
+  window.clearInterval(slideTimer);
+  slideTimer = null;
+}
+
+function showSlide(index) {
+  currentSlide = (index + heroSlides.length) % heroSlides.length;
+  heroSlides.forEach(function(slide, slideIndex) {
+    var isActive = slideIndex === currentSlide;
+    slide.classList.toggle("is-active", isActive);
+    slide.setAttribute("aria-hidden", isActive ? "false" : "true");
+  });
+  if (currentSlideLabel) {
+    currentSlideLabel.textContent = ("0" + (currentSlide + 1)).slice(-2);
+  }
+}
+
+function startSlider() {
+  if (
+    heroSlides.length < 2 ||
+    reduceMotion ||
+    hero.matches(":hover") ||
+    hero.contains(document.activeElement)
+  ) {
+    return;
+  }
+
+  stopSlider();
+  slideTimer = window.setInterval(function() {
+    showSlide(currentSlide + 1);
+  }, 6000);
+}
+
+if (heroSlides.length > 1) {
+  previousSlideButton.addEventListener("click", function() {
+    showSlide(currentSlide - 1);
+    startSlider();
+  });
+  nextSlideButton.addEventListener("click", function() {
+    showSlide(currentSlide + 1);
+    startSlider();
+  });
+  hero.addEventListener("mouseenter", stopSlider);
+  hero.addEventListener("mouseleave", startSlider);
+  hero.addEventListener("focusin", stopSlider);
+  hero.addEventListener("focusout", function(event) {
+    if (!hero.contains(event.relatedTarget)) {
+      startSlider();
+    }
+  });
+  document.addEventListener("visibilitychange", function() {
+    if (document.hidden) {
+      stopSlider();
+    } else {
+      startSlider();
+    }
+  });
+  startSlider();
+}
+
+var galleryImages = Array.from(document.querySelectorAll("[data-lightbox-image]"));
+var lightbox = document.querySelector(".lightbox");
+var lightboxPreview = document.querySelector("[data-lightbox-preview]");
+var lightboxCaption = document.querySelector("[data-lightbox-caption]");
+var lightboxCount = document.querySelector("[data-lightbox-count]");
+var lightboxCurrent = 0;
+
+function showLightboxImage(index) {
+  lightboxCurrent = (index + galleryImages.length) % galleryImages.length;
+  var sourceImage = galleryImages[lightboxCurrent];
+  lightboxPreview.src = sourceImage.src;
+  lightboxPreview.alt = sourceImage.alt;
+  lightboxCaption.textContent = sourceImage.alt;
+  lightboxCount.textContent = (lightboxCurrent + 1) + " / " + galleryImages.length;
+}
+
+function openLightbox(index) {
+  showLightboxImage(index);
+  lightbox.showModal();
+  document.querySelector("[data-lightbox-close]").focus();
+}
+
+galleryImages.forEach(function(image, index) {
+  image.addEventListener("click", function() {
+    openLightbox(index);
+  });
+  image.addEventListener("keydown", function(event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openLightbox(index);
+    }
+  });
+});
+
+document.querySelector("[data-lightbox-close]").addEventListener("click", function() {
+  lightbox.close();
+});
+document.querySelector("[data-lightbox-previous]").addEventListener("click", function() {
+  showLightboxImage(lightboxCurrent - 1);
+});
+document.querySelector("[data-lightbox-next]").addEventListener("click", function() {
+  showLightboxImage(lightboxCurrent + 1);
+});
+lightbox.addEventListener("click", function(event) {
+  if (event.target === lightbox) {
+    lightbox.close();
+  }
+});
+lightbox.addEventListener("keydown", function(event) {
+  if (event.key === "ArrowLeft") {
+    showLightboxImage(lightboxCurrent - 1);
+  } else if (event.key === "ArrowRight") {
+    showLightboxImage(lightboxCurrent + 1);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    lightbox.close();
+  }
+});
+
+var revealElements = Array.from(document.querySelectorAll(".section, .service-card, .gallery-item"));
+revealElements.forEach(function(element) {
+  element.classList.add("reveal");
+});
+
+if ("IntersectionObserver" in window) {
+  var revealObserver = new IntersectionObserver(function(entries, observer) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12});
+  revealElements.forEach(function(element) {
+    revealObserver.observe(element);
+  });
+} else {
+  revealElements.forEach(function(element) {
+    element.classList.add("is-visible");
+  });
+}
+</script>
+
+</body>
+</html>
